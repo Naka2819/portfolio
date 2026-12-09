@@ -377,3 +377,4 @@ a.g-item{color:inherit;text-decoration:none;display:block}
 .chip.on:hover,.views button.on:hover{background:var(--ink)}
 .chip .fill,.views button .fill{position:absolute;left:var(--x,50%);top:var(--y,50%);width:var(--d,300px);height:var(--d,300px);border-radius:50%;background:#244CFF;transform:translate(-50%,-50%) scale(0);transition:transform .55s cubic-bezier(.76,0,.24,1);z-index:-1;pointer-events:none}
 .chip.filled .fill,.views button.filled .fill{transform:translate(-50%,-50%) scale(1)}
+.g-media.contain video{object-fit:contain}
