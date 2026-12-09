@@ -354,3 +354,4 @@ html.intro .top.placed.flying,.top.flying{transition:transform 1.2s cubic-bezier
 em.re{font-style:italic;font-weight:300}
 .g-media.contain.light{background:#F4F7FD}
 .g-media.contain.light img{padding:6%}
+a.g-item{color:inherit;text-decoration:none;display:block}
