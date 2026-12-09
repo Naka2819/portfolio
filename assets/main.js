@@ -155,7 +155,7 @@ if (page) {
 }
 
 /* ---------- CTA : remplissage bleu depuis le point d'entrée du curseur ---------- */
-$$('.btn, .arrow').forEach(el => {
+$$('.btn, .arrow, .chip, .views button').forEach(el => {
   const f = document.createElement('span'); f.className = 'fill'; el.prepend(f);
   const host = el.classList.contains('arrow') ? el.closest('.next') || el : el;
   const at = e => { const r = el.getBoundingClientRect(); const cl = (v, a, b) => Math.min(Math.max(v, a), b); el.style.setProperty('--x', cl(e.clientX - r.left, 0, r.width) + 'px'); el.style.setProperty('--y', cl(e.clientY - r.top, 0, r.height) + 'px'); el.style.setProperty('--d', (Math.hypot(r.width, r.height) * 2.2) + 'px'); };
