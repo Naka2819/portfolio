@@ -64,6 +64,19 @@ $$('.slider').forEach(s => {
   auto();
 });
 
+/* ---------- Carrousel de projets du hero ---------- */
+$$('.h-car').forEach(car => {
+  const track = $('.h-track', car), btns = $$('.h-arrow', car);
+  const step = () => { const c = $('.h-card', track); return c ? c.getBoundingClientRect().width + 24 : 400; };
+  const sync = () => {
+    btns[0].disabled = track.scrollLeft <= 4;
+    btns[1].disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+  };
+  btns.forEach(b => b.addEventListener('click', () => track.scrollBy({ left: step() * +b.dataset.dir, behavior: 'smooth' })));
+  track.addEventListener('scroll', sync, { passive: true });
+  addEventListener('resize', sync); sync();
+});
+
 /* ---------- Vidéos : lecture au survol seulement ---------- */
 $$('[data-hover-play]').forEach(box => {
   const v = $('video', box); if (!v) return;
