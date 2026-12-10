@@ -451,3 +451,4 @@ a.g-item{color:inherit;text-decoration:none;display:block}
 @media (max-width:620px){.ap-steps{grid-template-columns:1fr}.ap-steps li.wide{grid-column:auto}.ap-steps li{min-height:0}}
 .ab-path{text-align:right}
 .h-row{justify-content:flex-start}
+.g-media.contain.icons{background:#EFEFEF}.g-media.contain.icons img{padding:5%}
