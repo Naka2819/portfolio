@@ -137,7 +137,7 @@ $$('[data-hover-play]').forEach(box => {
 
 /* ---------- Effet magnétique ---------- */
 if (canHover) {
-  const targets = $$('.btn, .chip, .views button, .top nav a, .arrow, .back');
+  const targets = $$('.btn, .chip, .views button, .top nav a, .ft-nav a, .arrow, .back');
   targets.forEach(el => {
     const strength = 0.14;
     el.classList.add('mag');
