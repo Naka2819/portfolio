@@ -75,37 +75,48 @@ $$('.h-car').forEach(car => {
   btns.forEach(b => b.addEventListener('click', () => track.scrollBy({ left: step() * +b.dataset.dir, behavior: 'smooth' })));
   track.addEventListener('scroll', sync, { passive: true });
 
-  // Glisser à la souris : on attrape la rangée et on la fait défiler.
-  let down = false, moved = false, startX = 0, startLeft = 0, lastX = 0, lastT = 0, vel = 0, raf = 0;
+  // Glisser à la souris : on attrape la rangée, on la lâche, elle file puis se cale sur une carte.
+  let down = false, moved = false, startX = 0, startLeft = 0, raf = 0;
+  const samples = [];
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const animateTo = (to, ms) => {
+    cancelAnimationFrame(raf);
+    const from = track.scrollLeft, t0 = performance.now();
+    const tick = now => {
+      const k = Math.min((now - t0) / ms, 1);
+      track.scrollLeft = from + (to - from) * ease(k);
+      if (k < 1) raf = requestAnimationFrame(tick);
+      else track.classList.remove('dragging');
+    };
+    raf = requestAnimationFrame(tick);
+  };
   track.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
     cancelAnimationFrame(raf);
-    down = true; moved = false; startX = lastX = e.clientX; startLeft = track.scrollLeft; lastT = performance.now(); vel = 0;
-    track.classList.add('grabbing');
+    down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
+    samples.length = 0; samples.push([performance.now(), e.clientX]);
   });
   addEventListener('pointermove', e => {
     if (!down) return;
     const dx = e.clientX - startX;
-    if (!moved && Math.abs(dx) > 5) { moved = true; track.style.scrollSnapType = 'none'; }
+    if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add('dragging', 'grabbing'); }
     if (!moved) return;
+    e.preventDefault();
     track.scrollLeft = startLeft - dx;
-    const t = performance.now(); vel = (e.clientX - lastX) / Math.max(t - lastT, 1); lastX = e.clientX; lastT = t;
+    const now = performance.now(); samples.push([now, e.clientX]);
+    while (samples.length && now - samples[0][0] > 100) samples.shift();
   });
   addEventListener('pointerup', () => {
     if (!down) return; down = false; track.classList.remove('grabbing');
     if (!moved) return;
-    let v = vel * 16;
-    const glide = () => {
-      if (Math.abs(v) < 0.5) {
-        // on se cale sur la carte la plus proche
-        const s = step(), i = Math.round(track.scrollLeft / s);
-        track.style.scrollSnapType = '';
-        track.scrollTo({ left: i * s, behavior: 'smooth' });
-        return;
-      }
-      track.scrollLeft -= v; v *= 0.92; raf = requestAnimationFrame(glide);
-    };
-    glide();
+    // vitesse sur les 100 dernières ms (0 si on s'est arrêté avant de lâcher)
+    const now = performance.now(), f = samples[0], l = samples[samples.length - 1];
+    const v = f && l && now - l[0] < 80 && l[0] > f[0] ? (l[1] - f[1]) / (l[0] - f[0]) : 0; // px/ms
+    const s = step(), max = track.scrollWidth - track.clientWidth;
+    const projected = track.scrollLeft - v * 260;
+    let target = Math.round(projected / s) * s;
+    target = Math.max(0, Math.min(max, target));
+    animateTo(target, 520);
   });
   // un glisser ne doit pas ouvrir le projet
   track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
