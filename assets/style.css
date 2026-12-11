@@ -465,8 +465,8 @@ a.g-item{color:inherit;text-decoration:none;display:block}
 
 /* ---------- Footer (inspiré d'eliotbesson.com) ---------- */
 .foot-bar{display:none}
-.foot{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto 1fr;margin-top:40px;border-top:1px solid var(--line,#C9CDD2);min-height:min(760px,92vh)}
-.foot>*{border-bottom:1px solid var(--line,#C9CDD2)}
+.site-foot{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto 1fr;margin-top:40px;border-top:1px solid var(--line,#C9CDD2);min-height:min(760px,92vh)}
+.site-foot>*{border-bottom:1px solid var(--line,#C9CDD2)}
 .ft-cta,.ft-map{border-right:1px solid var(--line,#C9CDD2)}
 .ft-cta{padding:32px var(--pad) 40px}
 .ft-big{margin:0;font-size:min(104px,7.4vw);line-height:.95;letter-spacing:-.045em;font-weight:500;text-transform:uppercase}
@@ -493,7 +493,7 @@ a.g-item{color:inherit;text-decoration:none;display:block}
 .ft-letter{font-size:min(340px,22vw);line-height:.78;font-weight:500;letter-spacing:-.06em;color:var(--ink);transform:translateY(8%)}
 .ft-letter+.ft-letter{color:#244CFF;margin-left:-.06em}
 @media (max-width:900px){
-  .foot{grid-template-columns:1fr;min-height:0}
+  .site-foot{grid-template-columns:1fr;min-height:0}
   .ft-cta,.ft-map{border-right:0}
   .ft-big{font-size:44px}.ft-nm{font-size:36px}
   .ft-next{gap:40px;border-bottom:1px solid var(--line,#C9CDD2)}
@@ -504,4 +504,4 @@ a.g-item{color:inherit;text-decoration:none;display:block}
 .h-track.dragging{scroll-snap-type:none;scroll-behavior:auto}.h-track.dragging .h-card{pointer-events:none}
 .ft-map{grid-column:1/-1;border-right:0}
 .ft-nav a{display:inline-block}
-.foot{min-height:0}.ft-map{min-height:300px}
+.site-foot{min-height:0}.ft-map{min-height:300px}
