@@ -74,6 +74,42 @@ $$('.h-car').forEach(car => {
   };
   btns.forEach(b => b.addEventListener('click', () => track.scrollBy({ left: step() * +b.dataset.dir, behavior: 'smooth' })));
   track.addEventListener('scroll', sync, { passive: true });
+
+  // Glisser à la souris : on attrape la rangée et on la fait défiler.
+  let down = false, moved = false, startX = 0, startLeft = 0, lastX = 0, lastT = 0, vel = 0, raf = 0;
+  track.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    cancelAnimationFrame(raf);
+    down = true; moved = false; startX = lastX = e.clientX; startLeft = track.scrollLeft; lastT = performance.now(); vel = 0;
+    track.classList.add('grabbing');
+  });
+  addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) > 5) { moved = true; track.style.scrollSnapType = 'none'; }
+    if (!moved) return;
+    track.scrollLeft = startLeft - dx;
+    const t = performance.now(); vel = (e.clientX - lastX) / Math.max(t - lastT, 1); lastX = e.clientX; lastT = t;
+  });
+  addEventListener('pointerup', () => {
+    if (!down) return; down = false; track.classList.remove('grabbing');
+    if (!moved) return;
+    let v = vel * 16;
+    const glide = () => {
+      if (Math.abs(v) < 0.5) {
+        // on se cale sur la carte la plus proche
+        const s = step(), i = Math.round(track.scrollLeft / s);
+        track.style.scrollSnapType = '';
+        track.scrollTo({ left: i * s, behavior: 'smooth' });
+        return;
+      }
+      track.scrollLeft -= v; v *= 0.92; raf = requestAnimationFrame(glide);
+    };
+    glide();
+  });
+  // un glisser ne doit pas ouvrir le projet
+  track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  track.addEventListener('dragstart', e => e.preventDefault());
   addEventListener('resize', sync); sync();
 });
 
