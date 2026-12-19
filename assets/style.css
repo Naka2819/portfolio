@@ -200,7 +200,7 @@ img,video{display:block;max-width:100%}
   .cs{margin-top:50px}
   .split{grid-template-columns:1fr}
   .split>:first-child{border-right:0;border-bottom:1px solid var(--ink)}
-  .cs-title{font-size:72px;padding-top:24px;padding-bottom:24px}
+  .cs-title{font-size:min(72px,15vw);padding-top:24px;padding-bottom:24px}
   .facts strong{font-size:18px}.facts small{font-size:15px}
   .facts div{padding:18px var(--pad)}
   .cell .big-text{font-size:22px;margin-top:30px;margin-bottom:30px}
